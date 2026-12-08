@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eaf4f8">
+    <meta name="description" content="نمونه آموزشی سامانه ارزیابی علائم و آماده‌سازی خلاصه پزشکی">
+    <title>دستیار هوشمند سلامت</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <script src="app.js" defer></script>
+    <script src="../server.js" defer></script>
+    <!-- <header class="topbar">
+        <a class="brand" href="/" aria-label="صفحه اصلی">
+            <span class="brand-mark">+</span>
+            <span>
+        <strong>دستیار هوشمند سلامت</strong>
+        <small>Clinical AI Assistant</small>
+      </span>
+        </a>
+        <div class="system-status">
+            <span class="status-dot" id="status-dot"></span>
+            <span id="status-text">در حال بررسی اتصال...</span>
+        </div>
+    </header> -->
+
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="صفحه اصلی">
+            <span class="brand-mark">+</span>
+            <span class="brand-info">
+            <strong>دستیار هوشمند سلامت</strong>
+            <small>Clinical AI Assistant</small>
+        </span>
+        </a>
+
+        <div class="welcome-message">
+            <span class="welcome-icon">✦</span>
+            <span>خوش آمدید</span>
+            <span class="welcome-icon">✦</span>
+        </div>
+
+        <div class="system-status">
+            <span class="status-dot" id="status-dot"></span>
+            <span id="status-text">در حال بررسی اتصال...</span>
+        </div>
+    </header>
+
+
+    <main class="page-shell">
+        <section class="intro">
+            <div class="intro-copy">
+                <span class="eyebrow">سامانه ارزیابی اولیه علائم</span>
+                <h1>سلامت خود را <span>هوشمندانه</span> بررسی کنید</h1>
+                <p>اطلاعات جسمانی و علائم را وارد کنید؛ سامانه ابتدا علائم هشدار را بررسی می‌کند، سپس پرسش‌های تکمیلی متناسب با پاسخ‌های شما می‌پرسد و در پایان الگوهای قابل بررسی و خلاصه‌ای برای پزشک آماده می‌کند.</p>
+            </div>
+            <div class="intro-icon" aria-hidden="true" curser="">
+                <svg viewBox="0 0 120 120" role="img">
+          <rect x="17" y="17" width="86" height="86" rx="25" fill="#d9edf1"/>
+          <path d="M60 34v52M34 60h52" stroke="#169b91" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="43" fill="none" stroke="#168b91" stroke-width="3" opacity=".22"/>
+        </svg>
+            </div>
+        </section>
+
+        <div class="notice notice-warning">
+            <strong>توجه پزشکی:</strong> این ابزار نمونه آموزشی و تصمیم‌یار اولیه است؛ تشخیص قطعی، تجویز آزمایش یا درمان انجام نمی‌دهد و جایگزین پزشک نیست. در علائم شدید یا ناگهانی، منتظر نتیجه سامانه نمانید.
+        </div>
+
+        <section class="layout-grid">
+            <form id="patient-form" class="form-card" novalidate>
+                <div class="section-heading">
+                    <span class="step-number">۱</span>
+                    <div>
+                        <h2>مشخصات و اطلاعات جسمانی</h2>
+                        <p>اطلاعات هویتی مانند نام، کد ملی یا نشانی وارد نکنید.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid three">
+                    <label class="field">
+            <span>سن <b>*</b></span>
+            <input name="age" type="number" min="0" max="120" placeholder="مثلاً ۳۲" required>
+          </label>
+                    <label class="field">
+            <span>جنسیت</span>
+            <select name="sex">
+              <option value="unspecified">انتخاب نشده</option>
+              <option value="female">زن</option>
+              <option value="male">مرد</option>
+              <option value="other">سایر</option>
+            </select>
+          </label>
+                    <label class="field">
+            <span>وضعیت بارداری (در صورت ارتباط)</span>
+            <select name="pregnancyStatus">
+              <option value="">نامشخص / مرتبط نیست</option>
+              <option value="باردار">باردار</option>
+              <option value="احتمال بارداری وجود دارد">احتمال بارداری</option>
+              <option value="باردار نیست">باردار نیست</option>
+            </select>
+          </label>
+                    <label class="field">
+            <span>قد (سانتی‌متر)</span>
+            <input name="heightCm" type="number" min="30" max="250" placeholder="مثلاً ۱۷۰">
+          </label>
+                    <label class="field">
+            <span>وزن (کیلوگرم)</span>
+            <input name="weightKg" type="number" min="1" max="350" step="0.1" placeholder="مثلاً ۷۰">
+          </label>
+                    <label class="field">
+            <span>دمای بدن (°C)</span>
+            <input name="temperatureC" type="number" min="30" max="45" step="0.1" placeholder="مثلاً ۳۷">
+          </label>
+                </div>
+
+                <div class="divider"></div>
+                <div class="section-heading compact">
+                    <span class="step-number">۲</span>
+                    <div>
+                        <h2>علائم حیاتی</h2>
+                        <p>در صورت در دسترس بودن، مقادیر اندازه‌گیری‌شده را وارد کنید.</p>
+                    </div>
+                </div>
+                <div class="form-grid three">
+                    <label class="field">
+            <span>فشار سیستولیک (عدد بالا)</span>
+            <input name="systolicBP" type="number" min="50" max="280" placeholder="مثلاً ۱۲۰">
+          </label>
+                    <label class="field">
+            <span>فشار دیاستولیک (عدد پایین)</span>
+            <input name="diastolicBP" type="number" min="30" max="180" placeholder="مثلاً ۸۰">
+          </label>
+                    <label class="field">
+            <span>ضربان قلب (در دقیقه)</span>
+            <input name="heartRate" type="number" min="20" max="250" placeholder="مثلاً ۷۵">
+          </label>
+                    <label class="field">
+            <span>تعداد تنفس (در دقیقه)</span>
+            <input name="respiratoryRate" type="number" min="4" max="70" placeholder="مثلاً ۱۶">
+          </label>
+                    <label class="field">
+            <span>اکسیژن خون (SpO₂ %)</span>
+            <input name="spo2" type="number" min="50" max="100" placeholder="مثلاً ۹۸">
+          </label>
+                </div>
+
+                <div class="divider"></div>
+                <div class="section-heading compact">
+                    <span class="step-number">۳</span>
+                    <div>
+                        <h2>علائم فعلی</h2>
+                        <p>همه مواردی را که در حال حاضر تجربه می‌کنید انتخاب کنید.</p>
+                    </div>
+                </div>
+                <div class="symptom-grid">
+                    <label class="symptom"><input type="checkbox" name="symptoms" value="تب"><span>تب</span></label>
+                    <label class="symptom"><input type="checkbox" name="symptoms" value="خستگی"><span>خستگی</span></label>
+                    <label class="symptom"><input type="checkbox" name="symptoms" value="ضعف"><span>ضعف</span></label>
+                    <label class="symptom"><input type="checkbox" name="symptoms" value="سرفه"><span>سرفه</span></label>
+                    <label class="symptom"><input type="checkbox" name="symptoms" value="گلودرد"><span>گلودرد</span></label>
+                    <label class="symptom"><input type="checkbox" name="symptoms" value="تنگی نفس"><span>تنگی نفس</span></label>
+                    <label class="symptom"><input type="checkbox" name="symptoms" value="درد قفسه سینه"><span>درد قفسه سینه</span></label>
+                    <label class="symptom"><input type="checkbox" name="symptoms" value="سردرد"><span>سردرد</span></label>
+                    <label class="symptom"><input type="checkbox" name="symptoms" value="سرگیجه"><span>سرگیجه</span></label>
+                    <label class="symptom"><input type="checkbox" name="symptoms" value="تهوع"><span>تهوع</span></label>
+                    <label class="symptom"><input type="checkbox" name="symptoms" value="استفراغ"><span>استفراغ</span></label>
+                    <label class="symptom"><input type="checkbox" name="symptoms" value="اسهال"><span>اسهال</span></label>
+                    <label class="symptom"><input type="checkbox" name="symptoms" value="درد شکم"><span>درد شکم</span></label>
+                    <label class="symptom"><input type="checkbox" name="symptoms" value="سوزش ادرار"><span>سوزش ادرار</span></label>
+                    <label class="symptom"><input type="checkbox" name="symptoms" value="تکرر ادرار"><span>تکرر ادرار</span></label>
+                    <label class="symptom"><input type="checkbox" name="symptoms" value="تشنگی زیاد"><span>تشنگی زیاد</span></label>
+                    <label class="symptom"><input type="checkbox" name="symptoms" value="کاهش وزن"><span>کاهش وزن</span></label>
+                    <label class="symptom"><input type="checkbox" name="symptoms" value="افزایش وزن"><span>افزایش وزن</span></label>
+                    <label class="symptom"><input type="checkbox" name="symptoms" value="تپش قلب"><span>تپش قلب</span></label>
+                    <label class="symptom"><input type="checkbox" name="symptoms" value="لرزش"><span>لرزش</span></label>
+                    <label class="symptom"><input type="checkbox" name="symptoms" value="تعریق"><span>تعریق</span></label>
+                    <label class="symptom"><input type="checkbox" name="symptoms" value="احساس سرما"><span>احساس سرما</span></label>
+                    <label class="symptom"><input type="checkbox" name="symptoms" value="خشکی دهان"><span>خشکی دهان</span></label>
+                    <label class="symptom"><input type="checkbox" name="symptoms" value="سوزش معده"><span>سوزش معده</span></label>
+                </div>
+
+                <div class="form-grid two symptom-details">
+                    <label class="field">
+            <span>مدت شروع علائم</span>
+            <select name="symptomDuration">
+              <option value="">انتخاب کنید</option>
+              <option>کمتر از ۲۴ ساعت</option>
+              <option>۱ تا ۳ روز</option>
+              <option>۴ تا ۷ روز</option>
+              <option>۱ تا ۴ هفته</option>
+              <option>بیش از یک ماه</option>
+              <option>عودکننده / متناوب</option>
+            </select>
+          </label>
+                    <label class="field">
+            <span>شدت کلی علائم: <output id="severity-value">۵ از ۱۰</output></span>
+            <input name="severity" id="severity" type="range" min="1" max="10" value="5">
+          </label>
+                </div>
+                <label class="field">
+          <span>علائم دیگری که در فهرست نبودند</span>
+          <textarea name="otherSymptoms" rows="3" maxlength="1500" placeholder="علائم را با جزئیات کوتاه بنویسید؛ زمان شروع و محل درد را هم ذکر کنید."></textarea>
+        </label>
+
+                <div class="divider"></div>
+                <div class="section-heading compact">
+                    <span class="step-number">۴</span>
+                    <div>
+                        <h2>سوابق پزشکی</h2>
+                        <p>این اطلاعات به آماده‌سازی خلاصه دقیق‌تر کمک می‌کند.</p>
+                    </div>
+                </div>
+                <div class="form-grid two">
+                    <label class="field">
+            <span>بیماری‌های زمینه‌ای و سابقه پزشکی</span>
+            <textarea name="medicalHistory" rows="3" maxlength="1000" placeholder="مثلاً دیابت، فشار خون، جراحی قبلی..."></textarea>
+          </label>
+                    <label class="field">
+            <span>داروهای مصرفی</span>
+            <textarea name="medications" rows="3" maxlength="800" placeholder="نام دارو و مقدار مصرف، در صورت اطلاع..."></textarea>
+          </label>
+                </div>
+                <label class="field">
+          <span>حساسیت‌ها</span>
+          <input name="allergies" type="text" maxlength="500" placeholder="مثلاً حساسیت دارویی یا غذایی؛ در صورت نداشتن بنویسید ندارد.">
+        </label>
+
+                <div class="consent-box">
+                    <label class="consent">
+            <input type="checkbox" name="privacyConsent" required>
+            <span>اطلاع دارم این سامانه تشخیص قطعی نمی‌دهد و اطلاعات هویتی وارد نمی‌کنم. <b>*</b></span>
+          </label>
+                    <p class="privacy-hint">اطلاعات بیمار در این نمونه در پایگاه داده ذخیره نمی‌شود. اطلاعات واردشده برای تحلیل در همین سرور پردازش می‌شود و به سرویس هوش مصنوعی خارجی ارسال یا در پایگاه داده ذخیره نمی‌شود. برای اطلاعات واقعی بیماران، الزامات محرمانگی و قوانین
+                        محل استفاده باید جداگانه بررسی شوند.</p>
+                </div>
+
+                <div class="form-actions">
+                    <button class="primary-button" id="analyze-button" type="submit">
+            <span class="button-label">تحلیل اطلاعات بیمار</span>
+            <span class="button-spinner" hidden></span>
+          </button>
+                    <button class="secondary-button" type="reset">پاک کردن فرم</button>
+                </div>
+                <p class="form-error" id="form-error" role="alert" hidden></p>
+            </form>
+
+            <aside class="side-column">
+                <div class="side-card">
+                    <div class="side-icon">✚</div>
+                    <h3>مراحل ارزیابی</h3>
+                    <ol class="steps-list">
+                        <li><span>۱</span> ثبت علائم و اطلاعات جسمانی</li>
+                        <li><span>۲</span> غربالگری علائم هشدار</li>
+                        <li><span>۳</span> تطبیق با الگوهای اطلاعاتی</li>
+                        <li><span>۴</span> آماده‌سازی گزارش برای پزشک</li>
+                    </ol>
+                </div>
+                <div class="side-card side-card-blue">
+                    <h3>چه زمانی منتظر نمانیم؟</h3>
+                    <p>درد شدید قفسه سینه، تنگی نفس شدید، اختلال ناگهانی گفتار یا ضعف یک‌طرفه بدن، بیهوشی و واکنش حساسیتی شدید نیازمند تماس فوری با اورژانس هستند.</p>
+                </div>
+                <div class="side-card">
+                    <h3>حریم خصوصی</h3>
+                    <p>نام، شماره تماس، کد ملی، نشانی یا تصویر مدارک پزشکی را وارد نکنید. این نسخه اطلاعات را ذخیره نمی‌کند.</p>
+                </div>
+            </aside>
+        </section>
+
+        <section id="results" class="results-section" hidden aria-live="polite">
+            <div class="results-header">
+                <div>
+                    <span class="eyebrow">گزارش ارزیابی اولیه</span>
+                    <h2>نتیجه بررسی اطلاعات</h2>
+                    <p id="generated-at"></p>
+                </div>
+                <button class="secondary-button print-button" id="print-button" type="button">چاپ گزارش</button>
+            </div>
+            <div id="result-content"></div>
+        </section>
+
+        <footer class="footer">
+            <span>Clinical AI Assistant · موتور استنتاج تطبیقی JavaScript نسخه ۴.۰</span>
+            <span>برای استفاده بالینی واقعی نیازمند اعتبارسنجی و نظارت متخصص است.</span>
+        </footer>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,14 @@
+.gitignore
+FILE_LIST.txt
+FIX_JSON_ERROR_FA.md
+MODEL_CARD_FA.md
+README_FA.md
+data/medical-knowledge.json
+package.json
+public/app.js
+public/index.html
+public/styles.css
+server.js
+src/ai-engine.js
+src/validation.js
+tests/ai-engine.test.js
